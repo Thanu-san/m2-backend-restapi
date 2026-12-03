@@ -2,10 +2,10 @@ package kh.edu.istad.m2restapi.controller;
 
 import kh.edu.istad.m2restapi.dto.CreateUserRequest;
 import kh.edu.istad.m2restapi.dto.UserResponse;
-import kh.edu.istad.m2restapi.model.User;
 import kh.edu.istad.m2restapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,8 +36,9 @@ public class UserController {
         return userService.getById(id);
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public User create(@RequestBody CreateUserRequest createUserRequest) {
+    public UserResponse create(@RequestBody CreateUserRequest createUserRequest) {
         return userService.create(createUserRequest);
     }
 

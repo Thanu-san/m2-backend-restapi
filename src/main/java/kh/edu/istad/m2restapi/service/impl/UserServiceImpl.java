@@ -26,6 +26,17 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
 
     @Override
+    public UserResponse create(CreateUserRequest createUserRequest) {
+
+        User user = userMapper.mapUserCreateRequestToUser(createUserRequest);
+        user.setIsActive(true);
+
+        User savedUser = userRepository.save(user);
+
+        return userMapper.mapUserToUserResponse(savedUser);
+    }
+
+    @Override
     public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
         Pageable pageable = PageRequest.of(pageNumber, pageSize);
         return userRepository.findAll(pageable)
@@ -48,11 +59,6 @@ public class UserServiceImpl implements UserService {
                         HttpStatus.NOT_FOUND,
                         "User not found ID :" + id
                 ));
-    }
-
-    @Override
-    public User create(CreateUserRequest createUserRequest) {
-        return null;
     }
 
     @Override
