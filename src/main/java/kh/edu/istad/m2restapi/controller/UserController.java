@@ -2,6 +2,7 @@ package kh.edu.istad.m2restapi.controller;
 
 import kh.edu.istad.m2restapi.dto.CreateUserRequest;
 import kh.edu.istad.m2restapi.dto.UserResponse;
+import kh.edu.istad.m2restapi.dto.UserUpdateRequest;
 import kh.edu.istad.m2restapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -42,6 +43,12 @@ public class UserController {
         return userService.create(createUserRequest);
     }
 
+    @PutMapping("/{id}")
+    public UserResponse updateById(@PathVariable UUID id, @RequestBody UserUpdateRequest userUpdateRequest) {
+        return userService.updateById(id, userUpdateRequest);
+    }
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
     public void deleteById(@PathVariable UUID id) {
         userService.deleteById(id);

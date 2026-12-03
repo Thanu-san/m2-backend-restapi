@@ -2,6 +2,7 @@ package kh.edu.istad.m2restapi.service.impl;
 
 import kh.edu.istad.m2restapi.dto.CreateUserRequest;
 import kh.edu.istad.m2restapi.dto.UserResponse;
+import kh.edu.istad.m2restapi.dto.UserUpdateRequest;
 import kh.edu.istad.m2restapi.mapper.UserMapper;
 import kh.edu.istad.m2restapi.model.User;
 import kh.edu.istad.m2restapi.repository.UserRepository;
@@ -28,12 +29,31 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponse create(CreateUserRequest createUserRequest) {
 
+        userRepository.findByUsername(createUserRequest.username())
+                .ifPresent(user -> {
+                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Username is already exists");
+                });
+
         User user = userMapper.mapUserCreateRequestToUser(createUserRequest);
         user.setIsActive(true);
 
         User savedUser = userRepository.save(user);
 
         return userMapper.mapUserToUserResponse(savedUser);
+    }
+
+    @Override
+    public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest) {
+
+        User updateUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User Not Found"));
+
+        updateUser.setName(userUpdateRequest.name());
+        updateUser.setIsActive(userUpdateRequest.isActive());
+
+        userRepository.save(updateUser);
+
+        return userMapper.mapUserToUserResponse(updateUser);
     }
 
     @Override
@@ -63,6 +83,8 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteById(UUID id) {
-        userRepository.deleteById(id);
+        User deleteUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User Not Found"));
+        userRepository.delete(deleteUser);
     }
 }

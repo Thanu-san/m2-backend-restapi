@@ -2,6 +2,7 @@ package kh.edu.istad.m2restapi.service;
 
 import kh.edu.istad.m2restapi.dto.CreateUserRequest;
 import kh.edu.istad.m2restapi.dto.UserResponse;
+import kh.edu.istad.m2restapi.dto.UserUpdateRequest;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
@@ -16,6 +17,8 @@ public interface UserService {
     UserResponse getById(UUID id);
 
     UserResponse create(CreateUserRequest createUserRequest);
+
+    UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest);
 
     void deleteById(UUID id);
 }
